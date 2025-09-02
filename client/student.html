@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Students</title>
+  </head>
+
+  <body>
+    <p><a href="index.html">HOME</a></p>
+
+    <h1>Student List</h1>
+
+    <table border="1" id="tbl">
+      <thead>
+        <tr>
+          <th>Student ID</th>
+
+          <th>First name</th>
+
+          <th>Last name</th>
+
+          <th>Faculty</th>
+
+          <th>Phone</th>
+        </tr>
+      </thead>
+
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <script>
+      fetch("/api/liststudent")
+        .then((r) => r.json())
+
+        .then((data) => {
+          const tbody = document.getElementById("tbody");
+
+          data.forEach((s) => {
+            const tr = document.createElement("tr");
+
+            tr.innerHTML = ` 
+
+            <td>${s.student_id}</td> 
+
+            <td>${s.first_name}</td> 
+
+            <td>${s.last_name}</td> 
+
+            <td>${s.faculty}</td> 
+
+            <td>${s.phone_number}</td> 
+
+          `;
+
+            tbody.appendChild(tr);
+          });
+        });
+    </script>
+  </body>
+</html>
